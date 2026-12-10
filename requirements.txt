@@ -1,9 +1,6 @@
-django
-psycopg2
-dj-database-url
-gunicorn
-whitenoise
-django-heroku
-pytz
-sqlparse
-pyyaml
+Django>=5.2,<5.3
+psycopg[binary]>=3.2,<4
+dj-database-url>=3,<4
+gunicorn>=23,<26
+whitenoise>=6.9,<7
+PyYAML>=6,<7
