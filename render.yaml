@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: ptlab2-xakoda44
+    runtime: python
+    plan: free
+    autoDeployTrigger: checksPass
+    buildCommand: python -m pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: python manage.py migrate --noinput && python manage.py seed_demo && python -m gunicorn tplab2.wsgi:application --bind 0.0.0.0:$PORT
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.14
+      - key: DJANGO_DEBUG
+        value: '0'
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ptlab2-db
+          property: connectionString
+
+databases:
+  - name: ptlab2-db
+    plan: free
