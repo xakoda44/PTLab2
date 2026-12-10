@@ -1,15 +1,42 @@
 - model: shop.product
   pk: 1
   fields:
-    name: Стол
-    price: 2000
+    name: Красный купаж
+    category: wine
+    description: Сухое красное вино с нотами вишни и пряностей. 750 мл.
+    price: 1290
 - model: shop.product
   pk: 2
   fields:
-    name: Стул
-    price: 1000
+    name: Белое сухое
+    category: wine
+    description: Лёгкое белое вино с нотами зелёного яблока. 750 мл.
+    price: 990
 - model: shop.product
   pk: 3
   fields:
-    name: Табурет
-    price: 500
+    name: Игристое брют
+    category: sparkling
+    description: Свежее игристое с цитрусовым ароматом. 750 мл.
+    price: 1490
+- model: shop.product
+  pk: 4
+  fields:
+    name: Травяной вермут
+    category: aperitif
+    description: Янтарный вермут с горечью трав и цедры. 750 мл.
+    price: 1190
+- model: shop.product
+  pk: 5
+  fields:
+    name: Выдержанный виски
+    category: spirits
+    description: Виски с дубовыми и ванильными нотами. 700 мл.
+    price: 2490
+- model: shop.product
+  pk: 6
+  fields:
+    name: Можжевеловый джин
+    category: spirits
+    description: Сухой джин с можжевельником и кориандром. 700 мл.
+    price: 1790
