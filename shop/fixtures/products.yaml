@@ -5,6 +5,7 @@
     category: wine
     description: Сухое красное вино с нотами вишни и пряностей. 750 мл.
     price: 1290
+    photo: 1
 - model: shop.product
   pk: 2
   fields:
@@ -12,6 +13,7 @@
     category: wine
     description: Лёгкое белое вино с нотами зелёного яблока. 750 мл.
     price: 990
+    photo: 2
 - model: shop.product
   pk: 3
   fields:
@@ -19,6 +21,7 @@
     category: sparkling
     description: Свежее игристое с цитрусовым ароматом. 750 мл.
     price: 1490
+    photo: 3
 - model: shop.product
   pk: 4
   fields:
@@ -26,6 +29,7 @@
     category: aperitif
     description: Янтарный вермут с горечью трав и цедры. 750 мл.
     price: 1190
+    photo: 4
 - model: shop.product
   pk: 5
   fields:
@@ -33,6 +37,7 @@
     category: spirits
     description: Виски с дубовыми и ванильными нотами. 700 мл.
     price: 2490
+    photo: 5
 - model: shop.product
   pk: 6
   fields:
@@ -40,3 +45,4 @@
     category: spirits
     description: Сухой джин с можжевельником и кориандром. 700 мл.
     price: 1790
+    photo: 6

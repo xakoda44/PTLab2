@@ -11,12 +11,15 @@
   <header class="masthead">
     <div class="shell masthead-inner">
       <a class="brand" href="{% url 'index' %}">Погреб<span>.</span></a>
-      <nav aria-label="Основная навигация">
-        <a href="{% url 'index' %}#catalog">Каталог</a>
-        <a class="cart-link" href="{% url 'cart_detail' %}">
-          Корзина <span class="cart-count">{{ cart.quantity }}</span>
-        </a>
-      </nav>
+      <form class="search" role="search" action="{% url 'index' %}" method="get">
+        <label class="sr-only" for="catalog-search">Поиск по каталогу</label>
+        <input id="catalog-search" type="search" name="q" value="{{ query }}"
+               maxlength="100" placeholder="Поиск по каталогу">
+        <button type="submit">Найти</button>
+      </form>
+      <a class="cart-link" href="{% url 'cart_detail' %}">
+        Корзина <span class="cart-count">{{ cart.quantity }}</span>
+      </a>
     </div>
   </header>
   <main class="shell">
@@ -30,7 +33,7 @@
     {% block content %}{% endblock %}
   </main>
   <footer class="shell footer">
-    <span>Погреб.</span>
+    <a class="brand" href="{% url 'index' %}">Погреб<span>.</span></a>
     <p>Учебный магазин · 18+</p>
   </footer>
 </body>

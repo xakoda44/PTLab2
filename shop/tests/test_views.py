@@ -14,6 +14,25 @@ class CatalogTests(TestCase):
         self.assertContains(response, "Выдержанный виски")
         self.assertEqual(len(response.context["products"]), 6)
 
+    def test_category_filters_catalog(self):
+        response = self.client.get(reverse("index"), {"category": "spirits"})
+        self.assertEqual(len(response.context["products"]), 2)
+        self.assertContains(response, "Выдержанный виски")
+        self.assertNotContains(response, "Красный купаж")
+
+    def test_search_is_case_insensitive_for_cyrillic(self):
+        response = self.client.get(reverse("index"), {"q": "КУПАЖ"})
+        self.assertEqual([p.pk for p in response.context["products"]], [1])
+        self.assertContains(response, "Красный купаж")
+
+    def test_cart_add_preserves_catalog_filter(self):
+        response = self.client.post(
+            reverse("cart_add", args=[1]), {"category": "wine", "q": "Купаж"}
+        )
+        self.assertRedirects(
+            response, "/?category=wine&q=%D0%9A%D1%83%D0%BF%D0%B0%D0%B6"
+        )
+
 
 class PurchaseTests(TestCase):
     @classmethod

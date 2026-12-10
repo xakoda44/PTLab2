@@ -1,6 +1,8 @@
+from urllib.parse import urlencode
+
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
-from django.urls import reverse_lazy
+from django.urls import reverse, reverse_lazy
 from django.views.decorators.http import require_POST, require_safe
 from django.views.generic.edit import CreateView
 
@@ -11,8 +13,33 @@ from .models import Product, Purchase
 
 @require_safe
 def index(request):
+    category = request.GET.get("category", "")
+    query = request.GET.get("q", "").strip()[:100]
+    products = Product.objects.order_by("pk")
+    if category in Product.Category.values:
+        products = products.filter(category=category)
+    else:
+        category = ""
+    if query:
+        # Keep Cyrillic search case-insensitive on both PostgreSQL and SQLite.
+        needle = query.casefold()
+        products = [
+            product for product in products
+            if needle in product.name.casefold()
+            or needle in product.description.casefold()
+        ]
+
+    category_links = []
+    for value, label in [("", "Все товары"), *Product.Category.choices]:
+        params = {"q": query} if query else {}
+        if value:
+            params["category"] = value
+        category_links.append((value, label, urlencode(params)))
     return render(request, "shop/index.html", {
-        "products": Product.objects.order_by("pk"),
+        "products": products,
+        "categories": category_links,
+        "active_category": category,
+        "query": query,
     })
 
 
@@ -28,7 +55,12 @@ def cart_add(request, product_id):
         messages.success(request, f"В корзине: {product.name}")
     else:
         messages.error(request, "В корзине уже 999 экземпляров этого товара.")
-    return redirect("/#catalog")
+    params = {
+        key: request.POST[key][:100] for key in ("category", "q")
+        if request.POST.get(key)
+    }
+    catalog_url = reverse("index")
+    return redirect(f"{catalog_url}?{urlencode(params)}" if params else catalog_url)
 
 
 @require_POST

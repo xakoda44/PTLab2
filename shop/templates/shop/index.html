@@ -1,43 +1,49 @@
 {% extends "shop/base.html" %}
-{% load static %}
 
 {% block content %}
-  <section class="hero">
-    <div class="hero-copy">
-      <h1>Вино и крепкие<br>напитки</h1>
-      <p>Вина, игристые и аперитивы. Отдельная полка — для крепких напитков.</p>
-      <a class="button button-light" href="#catalog">Перейти к каталогу</a>
-    </div>
-    <div class="hero-visual">
-      <img src="{% static 'shop/cellar.webp' %}" width="1536" height="1024" alt="">
-    </div>
-  </section>
-
   <section id="catalog" class="catalog">
     <div class="section-head">
-      <h2>Каталог</h2>
+      <div>
+        <h1>Каталог напитков</h1>
+        {% if query %}<p>Поиск по запросу «{{ query }}»</p>{% endif %}
+      </div>
       <span>Товаров: {{ products|length }}</span>
     </div>
+    <nav class="categories" aria-label="Категории товаров">
+      {% for value, label, params in categories %}
+        <a href="{% url 'index' %}{% if params %}?{{ params }}{% endif %}"
+           {% if value == active_category %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
     <div class="product-grid">
       {% for product in products %}
         <article class="product">
-          <p class="category {{ product.category }}">{{ product.get_category_display|default:"Напитки" }}</p>
-          <h3>{{ product.name }}</h3>
-          <p class="product-description">{{ product.description }}</p>
-          <div class="product-actions">
-            <div class="price">
+          <div class="product-visual" aria-hidden="true">
+            <div class="product-photo{% if product.photo %} photo-{{ product.photo }}{% endif %}"></div>
+          </div>
+          <div class="product-details">
+            <p class="category">{{ product.get_category_display|default:"Напитки" }}</p>
+            <h2><a href="{% url 'buy' product.pk %}">{{ product.name }}</a></h2>
+            <p class="product-description">{{ product.description }}</p>
+            <div class="product-actions">
               <strong>{{ product.price }} ₽</strong>
-              <a href="{% url 'buy' product.pk %}">Купить</a>
+              <form method="post" action="{% url 'cart_add' product.pk %}">
+                {% csrf_token %}
+                {% if active_category %}
+                  <input type="hidden" name="category" value="{{ active_category }}">
+                {% endif %}
+                {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+                <button class="button button-primary" type="submit"
+                        aria-label="В корзину — {{ product.name }}">В корзину</button>
+              </form>
             </div>
-            <form method="post" action="{% url 'cart_add' product.pk %}">
-              {% csrf_token %}
-              <button class="button" type="submit"
-                      aria-label="В корзину — {{ product.name }}">В корзину</button>
-            </form>
           </div>
         </article>
       {% empty %}
-        <p>Каталог пока пуст.</p>
+        <div class="empty">
+          <h2>Товары не найдены</h2>
+          <a class="button" href="{% url 'index' %}">Показать весь каталог</a>
+        </div>
       {% endfor %}
     </div>
   </section>
