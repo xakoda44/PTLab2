@@ -1,0 +1,37 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Погреб — каталог{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'shop/store.css' %}">
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="{% url 'index' %}">Погреб<span>.</span></a>
+      <nav aria-label="Основная навигация">
+        <a href="{% url 'index' %}#catalog">Каталог</a>
+        <a class="cart-link" href="{% url 'cart_detail' %}">
+          Корзина <span class="cart-count">{{ cart.quantity }}</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    {% if messages %}
+      <div class="messages" role="status">
+        {% for message in messages %}
+          <p class="{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="shell footer">
+    <span>Погреб.</span>
+    <p>Учебный магазин · 18+</p>
+  </footer>
+</body>
+</html>

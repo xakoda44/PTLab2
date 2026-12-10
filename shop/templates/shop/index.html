@@ -1,26 +1,44 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta name="viewport" content="width=device-width" />
-    <title>Товары</title>
-</head>
-<body>
-    <div>
-        <h3>Список</h3>
-        <table>
-            <tr>
-                <td><p>Наименование</p></td>
-                <td><p>Цена</p></td>
-                <td></td>
-            </tr>
-            {% for p in products %}
-                <tr>
-                    <td><p>{{ p.name }}</p></td>
-                    <td><p>{{ p.price }}</p></td>
-                    <td><p><a href="/buy/{{ p.id }}">Купить</a></p></td>
-                </tr>
-            {% endfor %}
-        </table>
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block content %}
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Вино и крепкие<br>напитки</h1>
+      <p>Вина, игристые и аперитивы. Отдельная полка — для крепких напитков.</p>
+      <a class="button button-light" href="#catalog">Перейти к каталогу</a>
     </div>
-</body>
-</html>
+    <div class="hero-visual">
+      <img src="{% static 'shop/cellar.webp' %}" width="1536" height="1024" alt="">
+    </div>
+  </section>
+
+  <section id="catalog" class="catalog">
+    <div class="section-head">
+      <h2>Каталог</h2>
+      <span>Товаров: {{ products|length }}</span>
+    </div>
+    <div class="product-grid">
+      {% for product in products %}
+        <article class="product">
+          <p class="category {{ product.category }}">{{ product.get_category_display|default:"Напитки" }}</p>
+          <h3>{{ product.name }}</h3>
+          <p class="product-description">{{ product.description }}</p>
+          <div class="product-actions">
+            <div class="price">
+              <strong>{{ product.price }} ₽</strong>
+              <a href="{% url 'buy' product.pk %}">Купить</a>
+            </div>
+            <form method="post" action="{% url 'cart_add' product.pk %}">
+              {% csrf_token %}
+              <button class="button" type="submit"
+                      aria-label="В корзину — {{ product.name }}">В корзину</button>
+            </form>
+          </div>
+        </article>
+      {% empty %}
+        <p>Каталог пока пуст.</p>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}
